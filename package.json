@@ -1,0 +1,32 @@
+{
+  "name": "unischedule",
+  "version": "2.0.0",
+  "description": "Sistem web me optimizim metaheuristik (GA-SA) per menaxhimin e orarit akademik. Punim diplome, UET.",
+  "main": "src/backend/server.js",
+  "scripts": {
+    "start": "node src/backend/server.js",
+    "seed": "node db/seed.js",
+    "seed:small": "node db/seed.js small",
+    "seed:medium": "node db/seed.js medium",
+    "seed:large": "node db/seed.js large",
+    "benchmark": "node scripts/benchmark.js",
+    "test": "node test/run_tests.js"
+  },
+  "keywords": [
+    "timetabling",
+    "genetic-algorithm",
+    "simulated-annealing",
+    "metaheuristic",
+    "express",
+    "mysql"
+  ],
+  "author": "Denis Ajazi",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.19.2",
+    "jsdom": "^29.1.1",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.9.7"
+  }
+}

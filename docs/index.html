@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UniSchedule — Optimizim Metaheuristik i Orarit Akademik</title>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<header>
+  <div class="eyebrow">Punim Diplome · Master i Shkencave · UET</div>
+  <h1>UniSchedule</h1>
+  <p class="sub">Sistem web me optimizim metaheuristik për ndërtimin e orarit akademik. Provo katër metodat, ndrysho peshat e funksionit objektiv, edito caktimet manualisht dhe shih analizën empirike — gjithçka drejtpërdrejt në shfletues.</p>
+  <div class="roli-shenje" id="roli-shenje">
+    Roli: <select id="roli">
+      <option value="admin">Administrator</option>
+      <option value="sekretari">Sekretari akademik</option>
+      <option value="pedagog">Pedagog</option>
+      <option value="viewer">Viewer / Student</option>
+    </select>
+    <span class="roli-pershkrim" id="roli-pershkrim"></span>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- PANELI I KONTROLLIT -->
+  <section class="panel" id="panel-kontroll">
+    <div class="rresht-kontrolli">
+      <div class="fush">
+        <label>Instanca e testimit</label>
+        <select id="instanca">
+          <option value="small">Small — 20 lëndë, 8 pedagogë, 5 salla</option>
+          <option value="medium" selected>Medium — 50 lëndë, 20 pedagogë, 12 salla</option>
+          <option value="large">Large — 100 lëndë, 35 pedagogë, 20 salla</option>
+        </select>
+      </div>
+      <div class="fush">
+        <label>Metoda e optimizimit</label>
+        <select id="metoda">
+          <option value="random">Random (bazë)</option>
+          <option value="greedy">Greedy heuristic</option>
+          <option value="ga">Algoritëm Gjenetik (GA)</option>
+          <option value="ga-sa" selected>Hybrid GA-SA</option>
+        </select>
+      </div>
+    </div>
+
+    <details class="pesha-box">
+      <summary>Pesha e funksionit objektiv (avancuar)</summary>
+      <div class="pesha-rrjet" id="pesha-rrjet"></div>
+      <button class="lidhje-btn" id="reset-pesha">Rikthe peshat e parazgjedhura</button>
+    </details>
+
+    <div class="rresht-butona">
+      <button id="btn-fillo" class="primar">Gjenero orarin fillestar</button>
+      <button id="btn-optimizo" class="dyte" disabled>Optimizo</button>
+      <button id="btn-krahaso" class="dyte">Krahaso të 4 metodat</button>
+      <button id="btn-export" class="trete" disabled>Shkarko CSV</button>
+      <button id="btn-print" class="trete" disabled>Printo</button>
+    </div>
+    <div class="barra"><i id="barra"></i></div>
+  </section>
+
+  <!-- METRIKAT -->
+  <section class="metrika-rrjet">
+    <div class="metrika"><div class="vlera" id="m-hard">—</div><div class="etiket">Konflikte të rënda</div></div>
+    <div class="metrika"><div class="vlera" id="m-soft">—</div><div class="etiket">Shkelje të buta</div></div>
+    <div class="metrika"><div class="vlera" id="m-score">—</div><div class="etiket">Score</div></div>
+    <div class="metrika"><div class="vlera" id="m-koha">—</div><div class="etiket">Koha (ms)</div></div>
+  </section>
+
+  <!-- BREAKDOWN -->
+  <section class="panel" id="panel-breakdown" hidden>
+    <h2>Ndarja e detajuar e shkeljeve</h2>
+    <div class="breakdown-rrjet" id="breakdown-rrjet"></div>
+  </section>
+
+  <!-- ORARI -->
+  <section class="panel">
+    <div class="titull-rresht">
+      <h2>Orari i gjeneruar</h2>
+      <span class="ndihm" id="orari-ndihm">Shtyp "Gjenero orarin fillestar" për të nisur.</span>
+    </div>
+    <div class="tabela-mbajtese"><table id="tabela"><tbody><tr><td class="bosh">—</td></tr></tbody></table></div>
+    <div class="legjend">
+      <span><i class="pik ok"></i> Pa konflikt</span>
+      <span><i class="pik keq"></i> Konflikt i rëndë</span>
+      <span class="ndihm" id="edit-ndihm"></span>
+    </div>
+  </section>
+
+  <!-- DASHBOARD ANALITIK -->
+  <section class="panel" id="panel-grafik" hidden>
+    <h2>Analiza empirike</h2>
+    <div class="grafik-rrjet">
+      <div class="grafik-kuti">
+        <h3>Kurba e konvergjencës</h3>
+        <p class="grafik-ndihm">Score-i më i mirë për brez gjatë ekzekutimit.</p>
+        <div id="grafik-konvergjence"></div>
+      </div>
+      <div class="grafik-kuti">
+        <h3>Konflikte para / pas</h3>
+        <p class="grafik-ndihm">Reduktimi i konflikteve të rënda dhe shkeljeve të buta.</p>
+        <div id="grafik-para-pas"></div>
+      </div>
+      <div class="grafik-kuti grafik-gjere">
+        <h3>Krahasimi i metodave</h3>
+        <p class="grafik-ndihm">Konflikte të rënda për secilën metodë (më pak = më mirë).</p>
+        <div id="grafik-krahasim"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- MODAL EDITIMI MANUAL -->
+<div class="modal-mbulese" id="modal" hidden>
+  <div class="modal">
+    <h3>Edito caktimin</h3>
+    <p id="modal-lenda" class="modal-lenda"></p>
+    <label>Salla</label>
+    <select id="modal-salla"></select>
+    <label>Brezi kohor</label>
+    <select id="modal-brez"></select>
+    <div class="modal-butona">
+      <button class="dyte" id="modal-anulo">Anulo</button>
+      <button class="primar" id="modal-ruaj">Ruaj dhe rivlerëso</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <strong>UniSchedule</strong> — sistem web me optimizim metaheuristik për menaxhimin e orarit të mësimdhënies.
+  Pjesë e punimit të diplomës në Universitetin Europian të Tiranës.
+  Kodi i plotë (backend Node.js + MySQL, autentikim me role, API CRUD, teste) gjendet në
+  <a href="https://github.com/USERNAME/unischedule">deponinë GitHub</a>.
+  Kjo demo e ekzekuton motorin tërësisht në shfletues.
+</footer>
+
+<script src="core-bundle.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

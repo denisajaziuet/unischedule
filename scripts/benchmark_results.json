@@ -1,0 +1,98 @@
+[
+  {
+    "instanca": "small",
+    "metoda": "Random",
+    "hardMes": 16.7,
+    "softMes": 11.7,
+    "scoreMes": 89115,
+    "kohaMes": 0
+  },
+  {
+    "instanca": "small",
+    "metoda": "Greedy",
+    "hardMes": 2,
+    "softMes": 11,
+    "scoreMes": 98857,
+    "kohaMes": 2
+  },
+  {
+    "instanca": "small",
+    "metoda": "GA only",
+    "hardMes": 0,
+    "softMes": 0,
+    "scoreMes": 100000,
+    "kohaMes": 385
+  },
+  {
+    "instanca": "small",
+    "metoda": "Hybrid GA-SA",
+    "hardMes": 0,
+    "softMes": 0.3,
+    "scoreMes": 99993,
+    "kohaMes": 321
+  },
+  {
+    "instanca": "medium",
+    "metoda": "Random",
+    "hardMes": 55,
+    "softMes": 25.7,
+    "scoreMes": 64327,
+    "kohaMes": 0
+  },
+  {
+    "instanca": "medium",
+    "metoda": "Greedy",
+    "hardMes": 3,
+    "softMes": 52.3,
+    "scoreMes": 97872,
+    "kohaMes": 13
+  },
+  {
+    "instanca": "medium",
+    "metoda": "GA only",
+    "hardMes": 5,
+    "softMes": 14.3,
+    "scoreMes": 97183,
+    "kohaMes": 737
+  },
+  {
+    "instanca": "medium",
+    "metoda": "Hybrid GA-SA",
+    "hardMes": 2.7,
+    "softMes": 15.7,
+    "scoreMes": 98423,
+    "kohaMes": 746
+  },
+  {
+    "instanca": "large",
+    "metoda": "Random",
+    "hardMes": 99,
+    "softMes": 60.7,
+    "scoreMes": 36300,
+    "kohaMes": 0
+  },
+  {
+    "instanca": "large",
+    "metoda": "Greedy",
+    "hardMes": 12,
+    "softMes": 100.7,
+    "scoreMes": 92747,
+    "kohaMes": 13
+  },
+  {
+    "instanca": "large",
+    "metoda": "GA only",
+    "hardMes": 36.3,
+    "softMes": 66,
+    "scoreMes": 79662,
+    "kohaMes": 1342
+  },
+  {
+    "instanca": "large",
+    "metoda": "Hybrid GA-SA",
+    "hardMes": 30.3,
+    "softMes": 43.7,
+    "scoreMes": 83823,
+    "kohaMes": 1348
+  }
+]

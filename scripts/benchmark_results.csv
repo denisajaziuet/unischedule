@@ -1,0 +1,13 @@
+instanca,metoda,hard_conflicts,soft_violations,score,koha_ms
+small,Random,16.7,11.7,89115,0
+small,Greedy,2,11,98857,2
+small,GA only,0,0,100000,385
+small,Hybrid GA-SA,0,0.3,99993,321
+medium,Random,55,25.7,64327,0
+medium,Greedy,3,52.3,97872,13
+medium,GA only,5,14.3,97183,737
+medium,Hybrid GA-SA,2.7,15.7,98423,746
+large,Random,99,60.7,36300,0
+large,Greedy,12,100.7,92747,13
+large,GA only,36.3,66,79662,1342
+large,Hybrid GA-SA,30.3,43.7,83823,1348
