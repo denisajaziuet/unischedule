@@ -10,7 +10,7 @@ Autor: **Denis Ajazi** · Udhëheqëse shkencore: MSc. Anxhela Ferhataj.
 ## Demo live
 
 Versioni demonstrues ekzekutohet tërësisht në shfletues përmes GitHub Pages:
-**https://USERNAME.github.io/unischedule/**
+**(https://denisajaziuet.github.io/unischedule/)**
 
 Demoja lejon: zgjedhjen e instancës (small/medium/large), zgjedhjen e metodës (Random/Greedy/GA/GA-SA), konfigurimin e peshave të funksionit objektiv, editimin manual të caktimeve, eksportin CSV dhe një dashboard analitik me tre grafikë.
 
